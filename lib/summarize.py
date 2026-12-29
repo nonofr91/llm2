@@ -81,7 +81,7 @@ Summaries to combine:
                 HumanMessage(content=self.user_prompt.format(input=splits[0]))
             ]
             if context:
-                context.set_progress(10)
+                context.set_progress(0)
             output = await run_runnable_with_streaming(
                 self.runnable,
                 messages,

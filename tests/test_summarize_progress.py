@@ -33,7 +33,9 @@ def test_single_split_reports_start_progress():
         new=mock.AsyncMock(return_value="final"),
     ):
         asyncio.run(processor({'input': 'short text.'}, context=context))
-    assert 10 in context.progress_calls
+    # zero start progress keeps the server's registered runtime estimate
+    # instead of letting it derive a too-short total from early elapsed time
+    assert context.progress_calls[0] == 0
 
 
 def test_multi_split_reports_increasing_progress_to_100():
